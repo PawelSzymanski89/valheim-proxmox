@@ -216,6 +216,11 @@ pct exec <CTID> -- /opt/valheim/panel-passwd.sh nowyuser 'nowe-haslo'   # razem 
 Skrypt zapisuje `/opt/valheim/panel.env` (600, root) i działa od następnego zapytania —
 bez restartu. Login możesz też podać przy instalacji: `--panel-user` / `--panel-pass`.
 
+Zakładka **Console** kontenera w Proxmoxie pyta o login, którego nie ma: root w kontenerze
+nie ma hasła i żadne z haseł powyżej do niego nie pasuje. Do powłoki wejdziesz z hosta
+Proxmoxa przez `pct enter <CTID>` — bez hasła i bez `pct mount` — a jeśli zakładka Console
+ma działać, ustaw hasło: `pct exec <CTID> -- passwd root`.
+
 ### Porty
 
 | Port | Co |

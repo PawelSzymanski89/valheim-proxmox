@@ -217,6 +217,11 @@ pct exec <CTID> -- /opt/valheim/panel-passwd.sh newuser 'new-password'   # user 
 It writes `/opt/valheim/panel.env` (mode 600, root) and takes effect on the next request —
 no restart. Pick the login at install time with `--panel-user` / `--panel-pass`.
 
+The **Console** tab of the container in Proxmox asks for a login that does not exist: the
+container's root has no password, and none of the passwords above is meant for it. Get a
+shell from the Proxmox host with `pct enter <CTID>` — no password, no `pct mount` — and if
+you want the Console tab to work, set one: `pct exec <CTID> -- passwd root`.
+
 ### Ports
 
 | Port | What |
