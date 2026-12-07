@@ -3918,7 +3918,7 @@ def mods_export():
         maj, _, rest = (rec.get("version") or "0.0.0").partition(".")
         minor, _, patch = rest.partition(".")
         lines += [f"  - name: {full}",
-                  f"    versionNumber: {{major: {maj or 0}, minor: {minor or 0}, patch: {patch or 0}}}",
+                  f"    version: {{major: {maj or 0}, minor: {minor or 0}, patch: {patch or 0}}}",
                   "    enabled: true"]
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
